@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Showcase · 手写浏览器作品</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #07080d; color: #e8eaf2;
+         font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; line-height: 1.65; }
+  a { color: #b9c6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 44px 20px 64px; }
+  header .kicker { font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em;
+                   text-transform: uppercase; color: #7c8cff; margin-bottom: 12px; }
+  header h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.02em; }
+  header p { margin: 0; color: #9aa3bd; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 34px; }
+  .card { background: #0e111a; border: 1px solid #1d2333; border-radius: 16px; overflow: hidden;
+          display: flex; flex-direction: column; }
+  .card iframe { display: block; width: 100%; height: 580px; border: 0; background: #05060c; }
+  .meta { padding: 18px 20px 22px; }
+  .meta h2 { margin: 0 0 6px; font-size: 20px; }
+  .meta p { margin: 0 0 12px; color: #9aa3bd; font-size: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag { font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #9fb0ff; background: #151b2e;
+         border: 1px solid #232c47; padding: 5px 8px; border-radius: 999px; }
+  .links { font-size: 14px; }
+  .links a { margin-right: 14px; }
+  footer { margin-top: 38px; padding-top: 18px; border-top: 1px solid #1d2333;
+           color: #7c86a2; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #151b2e; padding: 1px 5px; border-radius: 4px; }
+  @media (max-width: 640px) { .wrap { padding-top: 28px; } .card iframe { height: 540px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Agent Showcase</div>
+    <h1>两件手写浏览器作品</h1>
+    <p>没有框架、没有构建步骤、没有外部资源。一件是 4,800 粒子的实时引力星云，一件是纯 GLSL 光线步进的 3D Mandelbulb 分形。下面的预览是实时运行的，可以直接上手玩。</p>
+  </header>
+
+  <div class="grid">
+    <article class="card">
+      <iframe src="gravity-nebula.html" title="奇点 · 引力星云 实时预览" loading="lazy"></iframe>
+      <div class="meta">
+        <h2>奇点 · 引力星云</h2>
+        <p>4,800 个粒子在中心引力场里盘旋、落入事件视界、重生。速度映射色相，加法混合的残影堆成星云。按住拖拽牵星云，轻点引爆。</p>
+        <div class="tags">
+          <span class="tag">Canvas 2D</span><span class="tag">粒子物理</span><span class="tag">拖影合成</span><span class="tag">零依赖</span>
+        </div>
+        <div class="links">
+          <a href="gravity-nebula.html">单独打开 →</a>
+          <a href="https://github.com/1258930959-a11y/agent-showcase/blob/main/gravity-nebula.html">源码</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <iframe src="mandelbulb.html" title="分形宇宙 · Mandelbulb 实时预览" loading="lazy"></iframe>
+      <div class="meta">
+        <h2>分形宇宙 · Mandelbulb</h2>
+        <p>一块全屏三角形加一段手写片元着色器，实时光线步进 3D 分形。球坐标幂代数化、包围球跳跃、轨道陷阱调色，分辨率随帧耗时自适应。</p>
+        <div class="tags">
+          <span class="tag">WebGL 1</span><span class="tag">GLSL</span><span class="tag">光线步进</span><span class="tag">自适应画质</span>
+        </div>
+        <div class="links">
+          <a href="mandelbulb.html">单独打开 →</a>
+          <a href="https://github.com/1258930959-a11y/agent-showcase/blob/main/mandelbulb.html">源码</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <span>MIT License</span>
+    <span><a href="https://github.com/1258930959-a11y/agent-showcase">github.com/1258930959-a11y/agent-showcase</a></span>
+    <span>单文件 · 无依赖 · 可离线运行</span>
+  </footer>
+</div>
+</body>
+</html>
